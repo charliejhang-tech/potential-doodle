@@ -16,24 +16,14 @@
 #   watch_threshold 跌到這個價以下開「留意」issue (沒到 threshold 那麼急) (可省略)
 #   strong_buy_threshold 跌到這個價以下開「🔥 強力買進」issue (逼近/打破史上低點，別再等了) (可省略)
 
-routes:
-  # 2027 春節連假 2/4(四)–2/10(三)，整段 7 天
-  # 2026-12-16 查：直飛來回最便宜約 NT$15,400 (捷星/樂桃，不含行李)，
-  # 這條航線平常約 NT$9,300–23,000，目前在中間
-  - name: "TPE↔KIX 2/4-2/10 春節 全航空"
-    origin: TPE
-    destination: KIX
-    depart_date: "2027-02-04"
-    return_date: "2027-02-10"
-    adults: 1
-    currency: TWD
-    non_stop: true
-    watch_threshold: 14000      # 跌破就「留意」
-    threshold: 12500            # 跌破就「警報」(BUY)
-    strong_buy_threshold: 10500 # 春節旺季能到這個價很少見，直接下單
+# 2027 春節連假 2/5(五)–2/10(三)。彈性可到 2/4-2/14 之間，
+# 所以拆三個時段並行追，自動挑最便宜的通知。
+# 每條每天一次 × 3 條 = 90 次/月，SerpAPI 免費 100 次/月剛好。
 
-  # 同日期只看星宇 (含行李、餐點)；2026-12-16 查最便宜約 NT$23,200
-  - name: "TPE↔KIX 2/4-2/10 春節 星宇"
+routes:
+  # 前段：對齊官方連假頭尾，週四出週三回 (6 晚)
+  # 2026-12-16 查全航空最便宜約 NT$15,400
+  - name: "TPE↔KIX 2/4-2/10 春節前段"
     origin: TPE
     destination: KIX
     depart_date: "2027-02-04"
@@ -41,7 +31,32 @@ routes:
     adults: 1
     currency: TWD
     non_stop: true
-    airline: JX
-    watch_threshold: 21000
-    threshold: 19000
-    strong_buy_threshold: 16500
+    watch_threshold: 14000
+    threshold: 12500
+    strong_buy_threshold: 10500
+
+  # 中段：從春節當天出發，週六出週五回 (6 晚)
+  - name: "TPE↔KIX 2/6-2/12 春節中段"
+    origin: TPE
+    destination: KIX
+    depart_date: "2027-02-06"
+    return_date: "2027-02-12"
+    adults: 1
+    currency: TWD
+    non_stop: true
+    watch_threshold: 14000
+    threshold: 12500
+    strong_buy_threshold: 10500
+
+  # 後段：主連假結束後再出發，週二出週日回 (5 晚)，傳統最便宜
+  - name: "TPE↔KIX 2/9-2/14 春節後段"
+    origin: TPE
+    destination: KIX
+    depart_date: "2027-02-09"
+    return_date: "2027-02-14"
+    adults: 1
+    currency: TWD
+    non_stop: true
+    watch_threshold: 12500
+    threshold: 11000
+    strong_buy_threshold: 9000

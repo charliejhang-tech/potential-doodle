@@ -16,18 +16,14 @@
 #   watch_threshold 跌到這個價以下開「留意」issue (沒到 threshold 那麼急) (可省略)
 #   strong_buy_threshold 跌到這個價以下開「🔥 強力買進」issue (逼近/打破史上低點，別再等了) (可省略)
 
-# 2027 春節：Charlie 彈性 2/4-2/14 都可。2026-12-16 查
-# SlickTrip price_calendar (6 晚直飛)：
-#   2/4-2/10 $481 (~14,900)   2/5-2/11 $375   2/6-2/12 $408
-#   2/7-2/13 $365 (~11,300)   2/8-2/14 $345   2/9-2/15 $291
-# 5 晚版的 2/9-2/14 是 $336 (~10,400)，全窗口目前最便宜。
-# 結論：越晚出發越便宜。追 4 條代表性組合：連假正頭 + 中後 + 兩個最省尾段
-# 4 條 x 30 天 = 120 次/月，SerpAPI 免費 100/月略超，月底可能會缺幾天資料，可接受。
+# 2027 春節：Charlie 彈性 2/4-2/14 都可。4 個時段回程日分散
+# (2/10 週三、2/11 週四、2/13 週六、2/14 週日)，涵蓋官方連假到連假後。
+# 門檻依 2026-12-16 SlickTrip 實際價反推。
+# 4 條 x 30 天 = 120 次/月，SerpAPI 免費 100/月略超，月底可能缺幾天資料，可接受。
 
 routes:
-  # 對齊官方連假 2/5-2/10，給「只能請這段」的情境保底追蹤
-  # 現價最貴，門檻設大降幅
-  - name: "TPE↔KIX 2/4-2/10 春節前段 6晚"
+  # 對齊官方連假，週四出週三回 — 現價最貴 ~14,900
+  - name: "TPE↔KIX 2/4-2/10 連假對齊 6晚"
     origin: TPE
     destination: KIX
     depart_date: "2027-02-04"
@@ -39,7 +35,20 @@ routes:
     threshold: 12500
     strong_buy_threshold: 10500
 
-  # 週日出週六回 — 中段，現價 ~11,300
+  # 週五出週四回 — 常見週末延伸型，現價 ~11,600
+  - name: "TPE↔KIX 2/5-2/11 週五出 6晚"
+    origin: TPE
+    destination: KIX
+    depart_date: "2027-02-05"
+    return_date: "2027-02-11"
+    adults: 1
+    currency: TWD
+    non_stop: true
+    watch_threshold: 11000
+    threshold: 10000
+    strong_buy_threshold: 8500
+
+  # 週日出週六回 — 連假中段出，現價 ~11,300
   - name: "TPE↔KIX 2/7-2/13 週日出 6晚"
     origin: TPE
     destination: KIX
@@ -52,21 +61,8 @@ routes:
     threshold: 9800
     strong_buy_threshold: 8500
 
-  # 週一出週六回 — 連假尾出發，現價 ~10,700
-  - name: "TPE↔KIX 2/8-2/14 週一出 6晚"
-    origin: TPE
-    destination: KIX
-    depart_date: "2027-02-08"
-    return_date: "2027-02-14"
-    adults: 1
-    currency: TWD
-    non_stop: true
-    watch_threshold: 10200
-    threshold: 9200
-    strong_buy_threshold: 8000
-
   # 連假完才出發 — 現價 ~10,400 全窗口最便宜
-  - name: "TPE↔KIX 2/9-2/14 春節後段 5晚"
+  - name: "TPE↔KIX 2/9-2/14 連假後 5晚"
     origin: TPE
     destination: KIX
     depart_date: "2027-02-09"

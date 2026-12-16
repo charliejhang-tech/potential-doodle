@@ -43,10 +43,11 @@ repo → **Actions** → **Track flight prices** → **Run workflow**
 - **看歷史**：直接打開 `history.json`，或丟給我幫你畫圖
 - **改門檻**：編輯 `config.yml` 的 `threshold`
 - **加航線**：在 `config.yml` 加一段
+- **過期航線**：出發日一過就自動跳過，不會再查、也不會讓排程失敗；記得之後從 `config.yml` 刪掉
 - **暫停**：把 `.github/workflows/track-flight.yml` 改個檔名（或在 Actions 頁面 disable）
 
 ## 注意事項
 
 - 價格直接抓 Google Flights，跟你在瀏覽器看到的一樣（含 OTA 行情）
 - 跌破門檻時，同一條航線只會開一個 issue；價格沒繼續跌就不會重複通知。但只要之後又創新低，即使前一個 issue 還開著，也會再開一個新的（這樣才不會錯過持續下探的行情）。關掉 issue 只是清理，不影響下次通知
-- 免費 100 次/月。每天 1 次 × 1 條航線 = 30 次/月，可以放心。如果加到 3 條航線就會逼近上限，要再加就升級或減頻率
+- 免費 100 次/月。每天 1 次 × 1 條航線 = 30 次/月，可以放心。GitHub 會在 repo 60 天沒有新 commit 時自動停用排程，如果停了到 Actions 頁面按 Enable workflow。如果加到 3 條航線就會逼近上限，要再加就升級或減頻率

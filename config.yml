@@ -16,14 +16,18 @@
 #   watch_threshold 跌到這個價以下開「留意」issue (沒到 threshold 那麼急) (可省略)
 #   strong_buy_threshold 跌到這個價以下開「🔥 強力買進」issue (逼近/打破史上低點，別再等了) (可省略)
 
-# 2027 春節連假 2/5(五)–2/10(三)。彈性可到 2/4-2/14 之間，
-# 所以拆三個時段並行追，自動挑最便宜的通知。
-# 每條每天一次 × 3 條 = 90 次/月，SerpAPI 免費 100 次/月剛好。
+# 2027 春節：Charlie 彈性 2/4-2/14 都可。2026-12-16 查
+# SlickTrip price_calendar (6 晚直飛)：
+#   2/4-2/10 $481 (~14,900)   2/5-2/11 $375   2/6-2/12 $408
+#   2/7-2/13 $365 (~11,300)   2/8-2/14 $345   2/9-2/15 $291
+# 5 晚版的 2/9-2/14 是 $336 (~10,400)，全窗口目前最便宜。
+# 結論：越晚出發越便宜。追 4 條代表性組合：連假正頭 + 中後 + 兩個最省尾段
+# 4 條 x 30 天 = 120 次/月，SerpAPI 免費 100/月略超，月底可能會缺幾天資料，可接受。
 
 routes:
-  # 前段：對齊官方連假頭尾，週四出週三回 (6 晚)
-  # 2026-12-16 查全航空最便宜約 NT$15,400
-  - name: "TPE↔KIX 2/4-2/10 春節前段"
+  # 對齊官方連假 2/5-2/10，給「只能請這段」的情境保底追蹤
+  # 現價最貴，門檻設大降幅
+  - name: "TPE↔KIX 2/4-2/10 春節前段 6晚"
     origin: TPE
     destination: KIX
     depart_date: "2027-02-04"
@@ -35,21 +39,34 @@ routes:
     threshold: 12500
     strong_buy_threshold: 10500
 
-  # 中段：從春節當天出發，週六出週五回 (6 晚)
-  - name: "TPE↔KIX 2/6-2/12 春節中段"
+  # 週日出週六回 — 中段，現價 ~11,300
+  - name: "TPE↔KIX 2/7-2/13 週日出 6晚"
     origin: TPE
     destination: KIX
-    depart_date: "2027-02-06"
-    return_date: "2027-02-12"
+    depart_date: "2027-02-07"
+    return_date: "2027-02-13"
     adults: 1
     currency: TWD
     non_stop: true
-    watch_threshold: 14000
-    threshold: 12500
-    strong_buy_threshold: 10500
+    watch_threshold: 10800
+    threshold: 9800
+    strong_buy_threshold: 8500
 
-  # 後段：主連假結束後再出發，週二出週日回 (5 晚)，傳統最便宜
-  - name: "TPE↔KIX 2/9-2/14 春節後段"
+  # 週一出週六回 — 連假尾出發，現價 ~10,700
+  - name: "TPE↔KIX 2/8-2/14 週一出 6晚"
+    origin: TPE
+    destination: KIX
+    depart_date: "2027-02-08"
+    return_date: "2027-02-14"
+    adults: 1
+    currency: TWD
+    non_stop: true
+    watch_threshold: 10200
+    threshold: 9200
+    strong_buy_threshold: 8000
+
+  # 連假完才出發 — 現價 ~10,400 全窗口最便宜
+  - name: "TPE↔KIX 2/9-2/14 春節後段 5晚"
     origin: TPE
     destination: KIX
     depart_date: "2027-02-09"
@@ -57,6 +74,6 @@ routes:
     adults: 1
     currency: TWD
     non_stop: true
-    watch_threshold: 12500
-    threshold: 11000
-    strong_buy_threshold: 9000
+    watch_threshold: 9800
+    threshold: 8800
+    strong_buy_threshold: 7800

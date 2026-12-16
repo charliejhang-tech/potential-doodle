@@ -2,8 +2,9 @@ name: Track flight prices
 
 on:
   schedule:
-    # 每天 01:00 UTC = 台北早上 09:00
-    - cron: "0 1 * * *"
+    # 每 2 天跑一次，01:00 UTC = 台北早上 09:00
+    # (6 條航線 × 15 次/月 = 90 次，符合 SerpAPI 免費 100 次/月)
+    - cron: "0 1 */2 * *"
   workflow_dispatch:
 
 permissions:

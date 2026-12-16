@@ -5,89 +5,31 @@
 # 欄位說明：
 #   name          顯示用的名字 (任意字串)
 #   origin        出發機場 IATA 代碼 (TPE = 桃園)
-#   destination   目的機場 IATA 代碼 (KIX = 大阪關西)
+#   destination   目的機場 IATA 代碼 (KIX=大阪關西, HND=東京羽田, NRT=東京成田)
 #   depart_date   去程日期 YYYY-MM-DD
 #   return_date   回程日期 (單程的話刪掉這行)
 #   adults        人數
 #   currency      幣別 (TWD = 新台幣)
 #   non_stop      true = 只看直達
-#   airline       航空公司 IATA 代碼 (JX = 星宇)；要看所有航空就把這行刪掉或註解掉
+#   airline       航空公司 IATA 代碼；多個用逗號分隔 (例: "JX,CI,BR")
+#                 符合的班次「每一段」的執飛航空都要在清單裡才算 (避免廉航+傳航混搭混進來)
+#                 要看所有航空就把這行刪掉或註解掉
 #   threshold     跌到這個價 (含稅總價) 以下就開「警報」issue (買!)
 #   watch_threshold 跌到這個價以下開「留意」issue (沒到 threshold 那麼急) (可省略)
 #   strong_buy_threshold 跌到這個價以下開「🔥 強力買進」issue (逼近/打破史上低點，別再等了) (可省略)
 
-# 2027 春節：回程固定 2027-02-14，追 6 個出發日 (2/4-2/9)，
-# 看哪天出發最便宜。門檻依 2026-12-16 SlickTrip 實際價反推 (USD→TWD ×31)。
-# 6 條 × 每 2 天跑 1 次 × 30 天 = 90 次/月，SerpAPI 免費 100 次/月。
+# 2027 春節：回程固定 2027-02-14，去程 2/9 (目前最便宜組合)。
+# 分成 4 條線：KIX/HND 兩城 × 廉航/傳航 兩等級。
+# 門檻依 2026-12-16 SlickTrip 實際直飛價反推 (USD→TWD ×31)。
+# 4 條 × 每 2 天跑 1 次 × 30 天 = 60 次/月，SerpAPI 免費 100 次/月。
+#
+# 航空代碼：
+#   廉航 (LCC):  GK=Jetstar, MM=Peach, IT=Tigerair
+#   傳航 (FSC):  JX=STARLUX, CI=華航, BR=長榮, NH=ANA, JL=JAL
 
 routes:
-  # 週四出 — 連假全吃 10 晚，現價 ~11,900
-  - name: "TPE↔KIX 2/4→2/14 週四出 10晚"
-    origin: TPE
-    destination: KIX
-    depart_date: "2027-02-04"
-    return_date: "2027-02-14"
-    adults: 1
-    currency: TWD
-    non_stop: true
-    watch_threshold: 11000
-    threshold: 10000
-    strong_buy_threshold: 8800
-
-  # 週五出 — 9 晚，現價 ~11,900
-  - name: "TPE↔KIX 2/5→2/14 週五出 9晚"
-    origin: TPE
-    destination: KIX
-    depart_date: "2027-02-05"
-    return_date: "2027-02-14"
-    adults: 1
-    currency: TWD
-    non_stop: true
-    watch_threshold: 11000
-    threshold: 10000
-    strong_buy_threshold: 8800
-
-  # 週六出 (春節當天) — 8 晚，現價 ~12,600 本週最貴
-  - name: "TPE↔KIX 2/6→2/14 春節當天出 8晚"
-    origin: TPE
-    destination: KIX
-    depart_date: "2027-02-06"
-    return_date: "2027-02-14"
-    adults: 1
-    currency: TWD
-    non_stop: true
-    watch_threshold: 11500
-    threshold: 10500
-    strong_buy_threshold: 9000
-
-  # 週日出 — 7 晚，現價 ~11,300
-  - name: "TPE↔KIX 2/7→2/14 週日出 7晚"
-    origin: TPE
-    destination: KIX
-    depart_date: "2027-02-07"
-    return_date: "2027-02-14"
-    adults: 1
-    currency: TWD
-    non_stop: true
-    watch_threshold: 10500
-    threshold: 9500
-    strong_buy_threshold: 8500
-
-  # 週一出 — 6 晚，現價 ~10,700
-  - name: "TPE↔KIX 2/8→2/14 週一出 6晚"
-    origin: TPE
-    destination: KIX
-    depart_date: "2027-02-08"
-    return_date: "2027-02-14"
-    adults: 1
-    currency: TWD
-    non_stop: true
-    watch_threshold: 10000
-    threshold: 9000
-    strong_buy_threshold: 8000
-
-  # 週二出 — 5 晚，現價 ~10,400 目前最便宜
-  - name: "TPE↔KIX 2/9→2/14 週二出 5晚"
+  # 大阪 × 廉航 — 現價 ~10,400 (Jetstar/Peach/Tigerair 直飛)
+  - name: "TPE↔KIX 廉航 2/9→2/14"
     origin: TPE
     destination: KIX
     depart_date: "2027-02-09"
@@ -95,6 +37,50 @@ routes:
     adults: 1
     currency: TWD
     non_stop: true
-    watch_threshold: 9800
-    threshold: 8800
-    strong_buy_threshold: 7800
+    airline: "GK,MM,IT"
+    watch_threshold: 10000
+    threshold: 9000
+    strong_buy_threshold: 8000
+
+  # 大阪 × 傳航 — 現價 ~15,300 (長榮/華航/星宇直飛)
+  - name: "TPE↔KIX 傳航 2/9→2/14"
+    origin: TPE
+    destination: KIX
+    depart_date: "2027-02-09"
+    return_date: "2027-02-14"
+    adults: 1
+    currency: TWD
+    non_stop: true
+    airline: "JX,CI,BR"
+    watch_threshold: 14500
+    threshold: 13000
+    strong_buy_threshold: 11500
+
+  # 東京羽田 × 廉航 — 現價 ~12,400 (Peach/Tigerair 直飛)
+  # 註：HND 沒有傳航直飛選項，傳航東京線走成田(NRT)
+  - name: "TPE↔HND 廉航 2/9→2/14"
+    origin: TPE
+    destination: HND
+    depart_date: "2027-02-09"
+    return_date: "2027-02-14"
+    adults: 1
+    currency: TWD
+    non_stop: true
+    airline: "MM,IT"
+    watch_threshold: 12000
+    threshold: 10800
+    strong_buy_threshold: 9500
+
+  # 東京成田 × 傳航 — 現價 ~16,800 (華航/長榮/星宇/ANA/JAL 直飛)
+  - name: "TPE↔NRT 傳航 2/9→2/14"
+    origin: TPE
+    destination: NRT
+    depart_date: "2027-02-09"
+    return_date: "2027-02-14"
+    adults: 1
+    currency: TWD
+    non_stop: true
+    airline: "JX,CI,BR,NH,JL"
+    watch_threshold: 16000
+    threshold: 14500
+    strong_buy_threshold: 12500

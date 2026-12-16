@@ -5,7 +5,7 @@
 # 欄位說明：
 #   name          顯示用的名字 (任意字串)
 #   origin        出發機場 IATA 代碼 (TPE = 桃園)
-#   destination   目的機場 IATA 代碼 (KIX=大阪關西, HND=東京羽田, NRT=東京成田)
+#   destination   目的機場 IATA 代碼 (HND=東京羽田, NRT=東京成田)
 #   depart_date   去程日期 YYYY-MM-DD
 #   return_date   回程日期 (單程的話刪掉這行)
 #   adults        人數
@@ -19,44 +19,18 @@
 #   strong_buy_threshold 跌到這個價以下開「🔥 強力買進」issue (逼近/打破史上低點，別再等了) (可省略)
 
 # 2027 春節：回程固定 2027-02-14，去程 2/9 (目前最便宜組合)。
-# 分成 4 條線：KIX/HND 兩城 × 廉航/傳航 兩等級。
+# 只追東京兩條 (羽田廉航 + 成田傳航)，大阪砍掉。
 # 門檻依 2026-12-16 SlickTrip 實際直飛價反推 (USD→TWD ×31)。
-# 4 條 × 每 2 天跑 1 次 × 30 天 = 60 次/月，SerpAPI 免費 100 次/月。
+# 2 條 × 每天 1 次 × 30 天 = 60 次/月，SerpAPI 免費 100 次/月。
 #
 # 航空代碼：
-#   廉航 (LCC):  GK=Jetstar, MM=Peach, IT=Tigerair
+#   廉航 (LCC):  MM=Peach, IT=Tigerair
+#                (票價不含託運行李，加一件 20kg 大約 +NT$1,000)
 #   傳航 (FSC):  JX=STARLUX, CI=華航, BR=長榮, NH=ANA, JL=JAL
+#                (票價已含 23-30kg 託運 + 餐 + 選位)
 
 routes:
-  # 大阪 × 廉航 — 現價 ~10,400 (Jetstar/Peach/Tigerair 直飛)
-  - name: "TPE↔KIX 廉航 2/9→2/14"
-    origin: TPE
-    destination: KIX
-    depart_date: "2027-02-09"
-    return_date: "2027-02-14"
-    adults: 1
-    currency: TWD
-    non_stop: true
-    airline: "GK,MM,IT"
-    watch_threshold: 10000
-    threshold: 9000
-    strong_buy_threshold: 8000
-
-  # 大阪 × 傳航 — 現價 ~15,300 (長榮/華航/星宇直飛)
-  - name: "TPE↔KIX 傳航 2/9→2/14"
-    origin: TPE
-    destination: KIX
-    depart_date: "2027-02-09"
-    return_date: "2027-02-14"
-    adults: 1
-    currency: TWD
-    non_stop: true
-    airline: "JX,CI,BR"
-    watch_threshold: 14500
-    threshold: 13000
-    strong_buy_threshold: 11500
-
-  # 東京羽田 × 廉航 — 現價 ~12,400 (Peach/Tigerair 直飛)
+  # 羽田 × 廉航 — 現價 ~12,400 (Peach / Tigerair 直飛)
   # 註：HND 沒有傳航直飛選項，傳航東京線走成田(NRT)
   - name: "TPE↔HND 廉航 2/9→2/14"
     origin: TPE
@@ -71,7 +45,7 @@ routes:
     threshold: 10800
     strong_buy_threshold: 9500
 
-  # 東京成田 × 傳航 — 現價 ~16,800 (華航/長榮/星宇/ANA/JAL 直飛)
+  # 成田 × 傳航 — 現價 ~16,800 (華航/長榮/星宇/ANA/JAL 直飛)
   - name: "TPE↔NRT 傳航 2/9→2/14"
     origin: TPE
     destination: NRT

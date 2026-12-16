@@ -58,10 +58,18 @@ def search_flights(api_key: str, route: dict) -> dict:
         params["type"] = 2  # one way
     if route.get("non_stop", True):
         params["stops"] = 1  # non-stop only
+    if route.get("airline"):
+        params["include_airlines"] = route["airline"]
 
     r = requests.get(SERPAPI_BASE, params=params, timeout=60)
     r.raise_for_status()
     return r.json()
+
+
+def flight_airline_code(segment: dict) -> str | None:
+    """SerpAPI segments carry no airline code field; take it from "JX 824"."""
+    number = segment.get("flight_number") or ""
+    return number.split()[0] if number.strip() else None
 
 
 def lowest_price(payload: dict, airline_code: str | None) -> float | None:
@@ -72,12 +80,15 @@ def lowest_price(payload: dict, airline_code: str | None) -> float | None:
         if price is None:
             continue
         if airline_code:
-            airlines = {seg.get("airline_code") for seg in (offer.get("flights") or [])}
+            airlines = {flight_airline_code(seg) for seg in (offer.get("flights") or [])}
             if airline_code not in airlines:
                 continue
         prices.append(float(price))
     if prices:
         return min(prices)
+    if airline_code:
+        # price_insights covers every airline, so it can't stand in for one.
+        return None
     insights_low = (payload.get("price_insights") or {}).get("lowest_price")
     return float(insights_low) if insights_low is not None else None
 

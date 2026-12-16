@@ -3,6 +3,7 @@ name: Track flight prices
 on:
   schedule:
     # 每天 01:00 UTC = 台北早上 09:00
+    # (2 條航線 × 30 次/月 = 60 次，符合 SerpAPI 免費 100 次/月)
     - cron: "0 1 * * *"
   workflow_dispatch:
 

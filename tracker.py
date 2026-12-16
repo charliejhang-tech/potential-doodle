@@ -72,22 +72,33 @@ def flight_airline_code(segment: dict) -> str | None:
     return number.split()[0] if number.strip() else None
 
 
-def lowest_price(payload: dict, airline_code: str | None) -> float | None:
+def lowest_price(payload: dict, airline_filter: str | None) -> float | None:
+    """Pick the cheapest offer in the payload. ``airline_filter`` is either
+    ``None`` (any airline), a single IATA code (e.g. ``"JX"``), or a
+    comma-separated set (e.g. ``"JX,CI,BR"``); an offer qualifies only when
+    every segment's operating airline is in the allowed set, so e.g. a
+    GK+BR mixed itinerary is excluded from an LCC-only route.
+    """
+    allowed = (
+        {code.strip() for code in airline_filter.split(",") if code.strip()}
+        if airline_filter
+        else None
+    )
     candidates = (payload.get("best_flights") or []) + (payload.get("other_flights") or [])
     prices: list[float] = []
     for offer in candidates:
         price = offer.get("price")
         if price is None:
             continue
-        if airline_code:
+        if allowed:
             airlines = {flight_airline_code(seg) for seg in (offer.get("flights") or [])}
-            if airline_code not in airlines:
+            if not airlines or None in airlines or not airlines.issubset(allowed):
                 continue
         prices.append(float(price))
     if prices:
         return min(prices)
-    if airline_code:
-        # price_insights covers every airline, so it can't stand in for one.
+    if allowed:
+        # With a specific airline filter we can't trust the aggregate low.
         return None
     insights_low = (payload.get("price_insights") or {}).get("lowest_price")
     return float(insights_low) if insights_low is not None else None

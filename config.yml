@@ -5,43 +5,56 @@
 # 欄位說明：
 #   name          顯示用的名字 (任意字串)
 #   origin        出發機場 IATA 代碼 (TPE = 桃園)
-#   destination   目的機場 IATA 代碼 (KIX = 大阪關西)
+#   destination   目的機場 IATA 代碼 (HND=東京羽田, NRT=東京成田)
 #   depart_date   去程日期 YYYY-MM-DD
 #   return_date   回程日期 (單程的話刪掉這行)
 #   adults        人數
 #   currency      幣別 (TWD = 新台幣)
 #   non_stop      true = 只看直達
-#   airline       航空公司 IATA 代碼 (JX = 星宇)；要看所有航空就把這行刪掉或註解掉
+#   airline       航空公司 IATA 代碼；多個用逗號分隔 (例: "JX,CI,BR")
+#                 符合的班次「每一段」的執飛航空都要在清單裡才算 (避免廉航+傳航混搭混進來)
+#                 要看所有航空就把這行刪掉或註解掉
 #   threshold     跌到這個價 (含稅總價) 以下就開「警報」issue (買!)
 #   watch_threshold 跌到這個價以下開「留意」issue (沒到 threshold 那麼急) (可省略)
 #   strong_buy_threshold 跌到這個價以下開「🔥 強力買進」issue (逼近/打破史上低點，別再等了) (可省略)
 
-routes:
-  # 2027 春節連假 2/4(四)–2/10(三)，整段 7 天
-  # 2026-12-16 查：直飛來回最便宜 NT$15,916 (捷星/樂桃，不含行李)，
-  # 這條航線平常約 NT$9,300–23,000，目前在中間
-  - name: "TPE↔KIX 2/4-2/10 春節 全航空"
-    origin: TPE
-    destination: KIX
-    depart_date: "2027-02-04"
-    return_date: "2027-02-10"
-    adults: 1
-    currency: TWD
-    non_stop: true
-    watch_threshold: 14000      # 跌破就「留意」
-    threshold: 12500            # 跌破就「警報」(BUY)
-    strong_buy_threshold: 10500 # 春節旺季能到這個價很少見，直接下單
+# 2027 春節：回程固定 2027-02-14，去程 2/9 (目前最便宜組合)。
+# 只追東京兩條 (羽田廉航 + 成田傳航)，大阪砍掉。
+# 門檻依 2026-12-16 SlickTrip 實際直飛價反推 (USD→TWD ×31)。
+# 2 條 × 每天 1 次 × 30 天 = 60 次/月，SerpAPI 免費 100 次/月。
+#
+# 航空代碼：
+#   廉航 (LCC):  MM=Peach, IT=Tigerair
+#                (票價不含託運行李，加一件 20kg 大約 +NT$1,000)
+#   傳航 (FSC):  JX=STARLUX, CI=華航, BR=長榮, NH=ANA, JL=JAL
+#                (票價已含 23-30kg 託運 + 餐 + 選位)
 
-  # 同日期只看星宇 (來回都星宇，含行李、餐點)；2026-12-16 查最便宜 NT$33,902
-  - name: "TPE↔KIX 2/4-2/10 春節 星宇"
+routes:
+  # 羽田 × 廉航 — 現價 ~12,400 (Peach / Tigerair 直飛)
+  # 註：HND 沒有傳航直飛選項，傳航東京線走成田(NRT)
+  - name: "TPE↔HND 廉航 2/9→2/14"
     origin: TPE
-    destination: KIX
-    depart_date: "2027-02-04"
-    return_date: "2027-02-10"
+    destination: HND
+    depart_date: "2027-02-09"
+    return_date: "2027-02-14"
     adults: 1
     currency: TWD
     non_stop: true
-    airline: JX
-    watch_threshold: 30000
-    threshold: 27000
-    strong_buy_threshold: 24000
+    airline: "MM,IT"
+    watch_threshold: 12000
+    threshold: 10800
+    strong_buy_threshold: 9500
+
+  # 成田 × 傳航 — 現價 ~16,800 (華航/長榮/星宇/ANA/JAL 直飛)
+  - name: "TPE↔NRT 傳航 2/9→2/14"
+    origin: TPE
+    destination: NRT
+    depart_date: "2027-02-09"
+    return_date: "2027-02-14"
+    adults: 1
+    currency: TWD
+    non_stop: true
+    airline: "JX,CI,BR,NH,JL"
+    watch_threshold: 16000
+    threshold: 14500
+    strong_buy_threshold: 12500

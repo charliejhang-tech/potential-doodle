@@ -18,7 +18,7 @@
 
 routes:
   # 2027 春節連假 2/4(四)–2/10(三)，整段 7 天
-  # 2026-12-16 查：直飛來回最便宜約 NT$15,400 (捷星/樂桃，不含行李)，
+  # 2026-12-16 查：直飛來回最便宜 NT$15,916 (捷星/樂桃，不含行李)，
   # 這條航線平常約 NT$9,300–23,000，目前在中間
   - name: "TPE↔KIX 2/4-2/10 春節 全航空"
     origin: TPE
@@ -32,7 +32,7 @@ routes:
     threshold: 12500            # 跌破就「警報」(BUY)
     strong_buy_threshold: 10500 # 春節旺季能到這個價很少見，直接下單
 
-  # 同日期只看星宇 (含行李、餐點)；2026-12-16 查最便宜約 NT$23,200
+  # 同日期只看星宇 (來回都星宇，含行李、餐點)；2026-12-16 查最便宜 NT$33,902
   - name: "TPE↔KIX 2/4-2/10 春節 星宇"
     origin: TPE
     destination: KIX
@@ -42,6 +42,6 @@ routes:
     currency: TWD
     non_stop: true
     airline: JX
-    watch_threshold: 21000
-    threshold: 19000
-    strong_buy_threshold: 16500
+    watch_threshold: 30000
+    threshold: 27000
+    strong_buy_threshold: 24000

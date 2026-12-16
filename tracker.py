@@ -186,9 +186,13 @@ def main() -> int:
     history = load_history()
 
     failures = 0
+    today = datetime.now(timezone.utc).date().isoformat()
     for route in routes:
         name = route["name"]
         print(f"== {name} ==", flush=True)
+        if str(route["depart_date"]) < today:
+            print(f"  depart_date {route['depart_date']} has passed — skipping (remove it from config.yml)", flush=True)
+            continue
         try:
             payload = search_flights(api_key, route)
         except requests.HTTPError as e:

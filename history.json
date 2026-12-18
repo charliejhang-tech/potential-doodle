@@ -1216,5 +1216,17 @@
     "checked_at": "2026-12-16T06:16:37+00:00",
     "price": 33902.0,
     "currency": "TWD"
+  },
+  {
+    "route": "TPE↔KIX 2/4-2/10 春節 全航空",
+    "checked_at": "2026-12-18T06:23:39+00:00",
+    "price": 19879.0,
+    "currency": "TWD"
+  },
+  {
+    "route": "TPE↔KIX 2/4-2/10 春節 星宇",
+    "checked_at": "2026-12-18T06:23:40+00:00",
+    "price": 33904.0,
+    "currency": "TWD"
   }
 ]
